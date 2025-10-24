@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+include pyproject.toml
+include requirements.txt
+recursive-include csrc *.cpp *.cu *.h *.cuh
+recursive-include torch_butterfly *.py
+recursive-include tests *.py

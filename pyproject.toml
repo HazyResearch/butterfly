@@ -1,0 +1,70 @@
+[build-system]
+requires = [
+    "setuptools>=61.0",
+    "wheel",
+    "torch>=1.8",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torch-butterfly"
+version = "0.1.0"
+description = "Butterfly matrix multiplication in PyTorch with fast CUDA kernels"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Tri Dao", email = "trid@stanford.edu"},
+]
+keywords = ["pytorch", "butterfly", "kaleidoscope", "fft", "fast-transforms"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: C++",
+    "Programming Language :: CUDA",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=1.8",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov",
+    "black",
+    "isort",
+    "flake8",
+]
+
+[project.urls]
+Homepage = "https://github.com/hazyresearch/learning-circuits"
+Repository = "https://github.com/hazyresearch/learning-circuits"
+Documentation = "https://github.com/hazyresearch/learning-circuits"
+
+[tool.setuptools.packages.find]
+include = ["torch_butterfly*"]
+exclude = ["tests*", "csrc*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"

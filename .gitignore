@@ -1,10 +1,7 @@
-learning_transforms/logs/
-learning_transforms/results/
-cnn/logs/
-cnn/results/
-config/
-data/
 .DS_Store
+*.swp
+*.swo
+*~
 # Created by https://www.gitignore.io/api/python
 # Edit at https://www.gitignore.io/?templates=python
 

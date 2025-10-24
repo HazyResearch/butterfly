@@ -2,23 +2,47 @@ Code to accompany the papers [Learning Fast Algorithms for Linear Transforms
 Using Butterfly Factorizations](https://arxiv.org/abs/1903.05895) and [Kaleidoscope: An Efficient, Learnable Representation For All Structured Linear Maps](https://openreview.net/forum?id=BkgrBgSYDS).
 
 ## Requirements
-python>=3.6
-pytorch>=1.8
-numpy
-scipy
+- Python >= 3.8
+- PyTorch >= 1.8
+- NumPy
+- C++14 compatible compiler
+- (Optional) CUDA Toolkit >= 11.0 for GPU support
 
 # Installation
 
-To install the torch_butterfly package with CUDA support:
-```
-python setup.py install
+## From source
+
+The package uses modern Python packaging standards (PEP 517/518) with `pyproject.toml`.
+
+### Basic installation
+```bash
+pip install .
 ```
 
-An example of creating a conda environment and then installing the package (h/t Nir Ailon):
+### Development installation
+```bash
+pip install -e ".[dev]"
 ```
-conda create --name butterfly python=3.8 scipy pytorch=1.8.1 cudatoolkit=11.0 -c pytorch
+
+### Example: Creating a conda environment
+```bash
+conda create --name butterfly python=3.10 pytorch pytorch-cuda=11.8 -c pytorch -c nvidia
 conda activate butterfly
-python setup.py install
+pip install -e .
+```
+
+### Build options
+
+The build system automatically detects CUDA availability. You can control the build with environment variables:
+
+- `FORCE_CUDA=1`: Force CUDA build even if not auto-detected
+- `FORCE_CPU=1`: Build CPU-only version
+- `TORCH_CUDA_ARCH_LIST`: Specify CUDA architectures (e.g., `"7.0;7.5;8.0;8.6"`)
+- `DEBUG=1`: Build with debug symbols
+
+Example with custom CUDA architectures:
+```bash
+TORCH_CUDA_ARCH_LIST="8.0;8.6" pip install .
 ```
 
 # Usage

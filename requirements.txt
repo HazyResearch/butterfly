@@ -1,4 +1,2 @@
-python>=3.6
-pytorch>=1.8
-ray>=0.6.5
+torch>=1.8
 numpy

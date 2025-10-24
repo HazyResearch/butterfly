@@ -3,7 +3,7 @@ from pathlib import Path
 
 import torch
 
-__version__ = '0.0.0'
+__version__ = '0.1.0'
 
 for library in ['_version', '_butterfly']:
     torch.ops.load_library(importlib.machinery.PathFinder().find_spec(
